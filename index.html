@@ -66,15 +66,17 @@
       <!-- 초대 문구: Yes 를 누르면 질문 대신 나타남 -->
       <div class="invite">
         <img class="ornament" src="assets/ornament.svg" alt="">
-        <p class="invite-text">
-          <strong id="invite-name"></strong><span id="invite-title"></span>,<br>
-          <span id="invite-when"></span>,<br>
-          <span id="invite-place"></span>에서 진행되는 사은회에<br>
-          초대되셨습니다.
-        </p>
-        <!-- 한 번 클릭하면 안내 문구 대신 인사말이 나타남 -->
-        <div class="invite-more">
-          <p class="invite-tap" aria-hidden="true">편지지를 클릭하시오</p>
+        <!-- 초대 문구가 먼저 나오고, 한 번 클릭하면 사라진 뒤 같은 자리에 인사말이 나타남 -->
+        <div class="invite-body">
+          <div class="invite-first">
+            <p class="invite-text">
+              <strong id="invite-name"></strong><span id="invite-title"></span>,<br>
+              <span id="invite-when"></span>,<br>
+              <span id="invite-place"></span>에서 진행되는 사은회에<br>
+              초대되셨습니다.
+            </p>
+            <p class="invite-tap" aria-hidden="true">편지지를 클릭하시오</p>
+          </div>
           <p class="invite-text invite-closing">
             참석해 주시면 감사하겠습니다.<br>
             그날 뵙겠습니다!
