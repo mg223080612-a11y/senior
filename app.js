@@ -102,8 +102,25 @@ envelope.addEventListener("click", async () => {
 
 // Yes: 질문 대신 "___ 선생님/학생, … 초대되셨습니다" 초대 문구가 나타남
 document.getElementById("yes").addEventListener("click", () => {
+  question.classList.remove("returned");
   question.classList.add("invited");
 });
 
-// TODO: No 를 눌렀을 때의 동작
-document.getElementById("no").addEventListener("click", () => {});
+// No: "진심이십니까? 다시 한 번 생각해보시기 바랍니다." + Back 버튼
+// Back: 문구가 사라지고 질문과 Yes/No 가 다시 나타남
+const refuse = question.querySelector(".refuse");
+const noBtn = document.getElementById("no");
+const backBtn = document.getElementById("back");
+
+noBtn.addEventListener("click", () => {
+  question.classList.remove("returned");
+  question.classList.add("refused");
+  refuse.inert = false;
+  backBtn.focus({ preventScroll: true });
+});
+
+backBtn.addEventListener("click", () => {
+  question.classList.replace("refused", "returned");
+  refuse.inert = true;
+  noBtn.focus({ preventScroll: true });
+});

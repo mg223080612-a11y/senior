@@ -286,6 +286,36 @@ html, body {
 #question.invited .choices { animation: fade-out .5s ease forwards; pointer-events: none; }
 #question.invited .invite { animation: fade-in .9s ease .4s forwards; }
 
+/* No 를 누르면: 질문 대신 "진심이십니까?" + Back. Back 이면 질문이 다시 나타남 */
+.refuse {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(16px, 4vw, 32px);
+  padding: 0 24px;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+}
+#question.refused .refuse { pointer-events: auto; }
+.refuse-text {
+  margin: 0;
+  font-size: clamp(16px, 3.4vw, 26px);
+  line-height: 1.7;
+  text-shadow: 0 0 10px rgba(255, 204, 0, .35);
+  word-break: keep-all;
+}
+.refuse .win-btn { width: min(220px, 42%); }
+#question.refused .q-head,
+#question.refused .choices { animation: fade-out .4s ease forwards; pointer-events: none; }
+#question.refused .refuse { animation: fade-in .7s ease .3s forwards; }
+#question.returned .q-head,
+#question.returned .choices { animation: fade-in .6s ease .1s both; }
+
 @keyframes whoosh-then-rise {
   0% {
     opacity: 0;
