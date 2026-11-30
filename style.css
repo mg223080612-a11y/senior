@@ -275,7 +275,19 @@ html, body {
   word-break: keep-all;
 }
 .invite-text strong { font-size: 1.2em; }
-.invite-closing { font-size: clamp(12px, 2.4vw, 18px); opacity: .85; }
+/* 인사말과 클릭 안내는 같은 자리에 겹쳐 두고, 클릭하면(.closing) 바뀜 */
+.invite-more { display: grid; place-items: center; }
+.invite-more > * { grid-area: 1 / 1; }
+.invite-closing { font-size: clamp(12px, 2.4vw, 18px); opacity: 0; }
+.invite-tap {
+  margin: 0;
+  font-size: clamp(12px, 2.2vw, 16px);
+  letter-spacing: .08em;
+  animation: pulse 2s ease-in-out infinite;
+}
+#question.invited:not(.closing) .q-card { cursor: pointer; }
+#question.closing .invite-tap { animation: none; opacity: 0; transition: opacity .3s ease; }
+#question.closing .invite-closing { animation: fade-in .8s ease .2s forwards; }
 /* 폰에서는 문구가 카드에 다 들어가도록 장식을 뺌 */
 @media (max-width: 520px) {
   .invite .ornament { display: none; }

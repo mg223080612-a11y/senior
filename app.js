@@ -106,6 +106,13 @@ document.getElementById("yes").addEventListener("click", () => {
   question.classList.add("invited");
 });
 
+// 초대 문구가 나온 뒤 편지지를 한 번 클릭하면 "참석해 주시면 감사하겠습니다…" 가 나타남
+// (Yes 버튼 클릭이 카드까지 전달되어 바로 넘어가지 않도록 버튼 클릭은 무시)
+question.querySelector(".q-card").addEventListener("click", (e) => {
+  if (e.target.closest("button")) return;
+  if (question.classList.contains("invited")) question.classList.add("closing");
+});
+
 // No: "진심이십니까? 다시 한 번 생각해보시기 바랍니다." + Back 버튼
 // Back: 문구가 사라지고 질문과 Yes/No 가 다시 나타남
 const refuse = question.querySelector(".refuse");
