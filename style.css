@@ -275,6 +275,11 @@ html, body {
   word-break: keep-all;
 }
 .invite-text strong { font-size: 1.2em; }
+.invite-closing { font-size: clamp(12px, 2.4vw, 18px); opacity: .85; }
+/* 폰에서는 문구가 카드에 다 들어가도록 장식을 뺌 */
+@media (max-width: 520px) {
+  .invite .ornament { display: none; }
+}
 /* 문장과 위아래 장식이 한 덩어리로 슈욱 나왔다가, 잠시 뒤 함께 위로 올라감 */
 #question.active .q-head { animation: whoosh-then-rise 2.6s forwards; }
 #question.active .choices { animation: fade-in .7s ease 2.8s forwards; }

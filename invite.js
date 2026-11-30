@@ -3,9 +3,9 @@ import { SALT } from "./salt.js";
 
 // 사은회 정보 — 확정되면 여기만 고치면 됩니다
 export const EVENT = {
-  date: "12월 ○일 (○)",
-  time: "오후 ○시",
-  place: "○○○",
+  date: "2026년 12월 16일(수)",
+  time: "오후 4시",
+  place: "305호",
 };
 
 // 명단은 이메일 대신 해시로 저장 (원본: roster/roster.js, 만들기: node roster/build.mjs)
