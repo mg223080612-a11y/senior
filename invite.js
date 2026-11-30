@@ -21,7 +21,7 @@ async function hash(email) {
   return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("").slice(0, 16);
 }
 
-const TITLES = { t: " 선생님", s: " 학생", p: " 교장선생님" };
+const TITLES = { t: " 선생님", s: " 학생", p: " 교장선생님", v: " 교감선생님" };
 
 // 이름에 한글이 없으면(외국인 선생님·학생) 영어 문구로 보여 줌
 const langOf = (name) => (/[가-힣]/.test(name) ? "ko" : "en");
