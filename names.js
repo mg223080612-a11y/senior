@@ -27,7 +27,7 @@ export const NAMES = {
   "ef0d7c8206a0d4b6": ["김민정","t"],
   "e049c7555d1fb5c3": ["Ekaterina Grebenyuk","t"],
   "dda15896c421cecd": ["Tyson Yi","t"],
-  "f9e1537cf5e15411": ["Robert Matthew Watson","t"],
+  "f9e1537cf5e15411": ["Robert Matthew Watson","t","Mr. Watson"],
   "c8d63b94817114e9": ["신선미","t"],
   "a2a8b3caf57bfe7d": ["박해성","t"],
   "d0c5a2c095a21953": ["김한나","t"],
