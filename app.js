@@ -44,11 +44,25 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // 편지 내용 채우기: 로그인한 사람 이름(선생님/학생) + 사은회 정보
 async function fillInvite() {
-  const { name, title } = await invitee(auth.currentUser);
+  const { name, title, lang } = await invitee(auth.currentUser);
+  if (lang === "en") return fillInviteEnglish(name);
   document.getElementById("invite-name").textContent = name;
   document.getElementById("invite-title").textContent = title;
   document.getElementById("invite-when").textContent = `${EVENT.date} ${EVENT.time}`;
   document.getElementById("invite-place").textContent = EVENT.place;
+}
+
+// 외국인 선생님·학생: 초대 문구, 클릭 안내, 인사말, No 문구를 영어로 바꿈
+function fillInviteEnglish(name) {
+  const $ = (sel) => question.querySelector(sel);
+  document.documentElement.lang = "en";
+  $(".invite-first .invite-text").innerHTML =
+    `Dear <strong></strong>,<br>You are invited to<br>the Teacher Appreciation Ceremony<br>` +
+    `on ${EVENT.en.date},<br>at ${EVENT.en.time} in ${EVENT.en.place}.`;
+  $(".invite-first .invite-text strong").textContent = name;
+  $(".invite-tap").textContent = "Click the letter";
+  $(".invite-closing").innerHTML = "We would be grateful if you could join us.<br>See you there!";
+  $(".refuse-text").innerHTML = "Are you sure?<br>Please think it over once more.";
 }
 
 // ㅅㄴㅇ 글자가 돌면서 올라간 뒤 편지 화면으로 전환

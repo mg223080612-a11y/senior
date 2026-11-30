@@ -6,6 +6,12 @@ export const EVENT = {
   date: "2026년 12월 16일(수)",
   time: "오후 4시",
   place: "305호",
+  // 외국인 선생님·학생용 영어 문구
+  en: {
+    date: "Wednesday, December 16, 2026",
+    time: "4:00 PM",
+    place: "Room 305",
+  },
 };
 
 // 명단은 이메일 대신 해시로 저장 (원본: roster/roster.js, 만들기: node roster/build.mjs)
@@ -17,11 +23,16 @@ async function hash(email) {
 
 const TITLES = { t: " 선생님", s: " 학생" };
 
-// 로그인한 계정 → { name, title }  예) { name: "김빛나", title: " 선생님" }
+// 이름에 한글이 없으면(외국인 선생님·학생) 영어 문구로 보여 줌
+const langOf = (name) => (/[가-힣]/.test(name) ? "ko" : "en");
+
+// 로그인한 계정 → { name, title, lang }  예) { name: "김빛나", title: " 선생님", lang: "ko" }
 // 명단에 없는 계정은 구글 프로필 이름(없으면 이메일 앞부분) + "님"
 export async function invitee(user) {
   const email = user?.email ?? "";
   const found = email && NAMES[await hash(email)];
-  if (found) return { name: found[0], title: TITLES[found[1]] };
-  return { name: user?.displayName ?? email.split("@")[0], title: "님" };
+  const [name, title] = found
+    ? [found[0], TITLES[found[1]]]
+    : [user?.displayName ?? email.split("@")[0], "님"];
+  return { name, title, lang: langOf(name) };
 }
