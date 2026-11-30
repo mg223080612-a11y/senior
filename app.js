@@ -52,10 +52,12 @@ async function fillInvite() {
   document.getElementById("invite-place").textContent = EVENT.place;
 }
 
-// 외국인 선생님·학생: 초대 문구, 클릭 안내, 인사말, No 문구를 영어로 바꿈
+// 외국인 선생님·학생: 질문, 초대 문구, 클릭 안내, 인사말, No 문구를 영어로 바꿈
 function fillInviteEnglish(name) {
   const $ = (sel) => question.querySelector(sel);
   document.documentElement.lang = "en";
+  $(".title").hidden = true;
+  $(".title-en").hidden = false;
   $(".invite-first .invite-text").innerHTML =
     `Dear <strong></strong>,<br>You are invited to<br>the Teacher Appreciation Ceremony<br>` +
     `on ${EVENT.en.date},<br>at ${EVENT.en.time} in ${EVENT.en.place}.`;
