@@ -26,13 +26,15 @@ const TITLES = { t: " 선생님", s: " 학생", p: " 교장선생님", v: " 교�
 // 이름에 한글이 없으면(외국인 선생님·학생) 영어 문구로 보여 줌
 const langOf = (name) => (/[가-힣]/.test(name) ? "ko" : "en");
 
-// 로그인한 계정 → { name, title, lang }  예) { name: "김빛나", title: " 선생님", lang: "ko" }
+// 로그인한 계정 → { name, title, lang, enName }
+//   예) { name: "김빛나", title: " 선생님", lang: "ko" }
+//       { name: "Shannon Hudgens", ..., lang: "en", enName: "Mr. Hudgens" }  → "Dear Mr. Hudgens,"
 // 명단에 없는 계정은 구글 프로필 이름(없으면 이메일 앞부분) + "님"
 export async function invitee(user) {
   const email = user?.email ?? "";
   const found = email && NAMES[await hash(email)];
-  const [name, title] = found
-    ? [found[0], TITLES[found[1]]]
+  const [name, title, enName] = found
+    ? [found[0], TITLES[found[1]], found[2]]
     : [user?.displayName ?? email.split("@")[0], "님"];
-  return { name, title, lang: langOf(name) };
+  return { name, title, lang: langOf(name), enName: enName ?? name };
 }

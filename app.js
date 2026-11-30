@@ -44,8 +44,8 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // 편지 내용 채우기: 로그인한 사람 이름(선생님/학생) + 사은회 정보
 async function fillInvite() {
-  const { name, title, lang } = await invitee(auth.currentUser);
-  if (lang === "en") return fillInviteEnglish(name);
+  const { name, title, lang, enName } = await invitee(auth.currentUser);
+  if (lang === "en") return fillInviteEnglish(enName);
   document.getElementById("invite-name").textContent = name;
   document.getElementById("invite-title").textContent = title;
   document.getElementById("invite-when").textContent = `${EVENT.date} ${EVENT.time}`;
