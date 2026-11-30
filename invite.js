@@ -21,9 +21,9 @@ async function hash(email) {
   return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("").slice(0, 16);
 }
 
-const TITLES = { t: " 선생님", s: " 학생", p: " 교장선생님", v: " 교감선생님" };
+const TITLES = { t: " 선생님", s: " 학생", p: " 교장선생님", v: " 교감선생님", g: " 관장님" };
 
-// 이름에 한글이 없으면(외국인 선생님·학생) 영어 문구로 보여 줌
+// 명단에 없는 계정: 이름에 한글이 없으면 영어 문구로 보여 줌
 const langOf = (name) => (/[가-힣]/.test(name) ? "ko" : "en");
 
 // 로그인한 계정 → { name, title, lang, enName }
@@ -33,8 +33,10 @@ const langOf = (name) => (/[가-힣]/.test(name) ? "ko" : "en");
 export async function invitee(user) {
   const email = user?.email ?? "";
   const found = email && NAMES[await hash(email)];
-  const [name, title, enName] = found
-    ? [found[0], TITLES[found[1]], found[2]]
-    : [user?.displayName ?? email.split("@")[0], "님"];
-  return { name, title, lang: langOf(name), enName: enName ?? name };
+  if (found) {
+    const [name, kind, lang, enName] = found;
+    return { name, title: TITLES[kind], lang, enName: enName ?? name };
+  }
+  const name = user?.displayName ?? email.split("@")[0];
+  return { name, title: "님", lang: langOf(name), enName: name };
 }
