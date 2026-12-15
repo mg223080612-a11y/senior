@@ -332,8 +332,16 @@ html, body {
 .thanks .win-btn { width: min(220px, 60%); }
 
 /* ---------- 사진 ---------- */
-/* z-index: 크게 보기가 하단 로고보다 위에 덮이도록 */
-#photos { gap: clamp(12px, 2.5vh, 22px); z-index: 1; }
+/* 사진 페이지는 아래로 스크롤해서 명단까지 봄.
+   z-index + 배경: 크게 보기와 스크롤되는 내용이 하단 로고 위를 덮도록 */
+#photos {
+  z-index: 1;
+  justify-content: flex-start;
+  gap: clamp(14px, 3vh, 26px);
+  padding: clamp(28px, 6vh, 56px) 16px 56px;
+  overflow-y: auto;
+  background: var(--bg);
+}
 .gallery-title {
   margin: 0;
   font-weight: 400;
@@ -350,11 +358,43 @@ html, body {
   grid-template-rows: 1fr 1fr;
   grid-template-areas: "a c" "b c";
   gap: clamp(6px, 1.2vw, 12px);
-  /* 제목·Back·하단 로고 자리를 빼고 화면에 맞춤 */
-  width: min(900px, calc(100vw - 32px), calc((100vh - var(--footer-h) - 170px) * 17 / 12));
-  width: min(900px, calc(100vw - 32px), calc((100dvh - var(--footer-h) - 170px) * 17 / 12));
+  /* 첫 화면에 제목과 사진이 다 들어오도록 화면 높이에 맞춤 (아래 명단은 스크롤) */
+  width: min(900px, 100%, calc((100vh - 140px) * 17 / 12));
+  width: min(900px, 100%, calc((100dvh - 140px) * 17 / 12));
   aspect-ratio: 17 / 12;
+  flex-shrink: 0;
 }
+
+/* 우리 명단: 가나다순 이름을 바둑판처럼 */
+.roster {
+  width: min(900px, 100%);
+  margin-top: clamp(8px, 3vh, 28px);
+  text-align: center;
+}
+.roster-title {
+  margin: 0 0 clamp(14px, 3vh, 24px);
+  font-weight: 400;
+  font-size: clamp(16px, 2.6vw, 22px);
+  letter-spacing: .2em;
+  text-shadow: 0 0 10px rgba(255, 204, 0, .5);
+}
+.roster-names {
+  display: grid;
+  /* 넓은 화면 8칸, 폰 4칸 */
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: clamp(12px, 2.4vh, 20px) 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: #f3ead0;
+  font-size: clamp(15px, 2.2vw, 19px);
+  letter-spacing: .04em;
+}
+.roster-names li { white-space: nowrap; }
+@media (max-width: 520px) {
+  .roster-names { grid-template-columns: repeat(4, 1fr); }
+}
+#photo-back { flex-shrink: 0; }
 .thumb {
   position: relative;
   padding: 0;

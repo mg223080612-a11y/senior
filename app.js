@@ -197,6 +197,7 @@ function closeLightbox() {
 }
 
 document.getElementById("see-photos").addEventListener("click", () => {
+  photosPage.scrollTop = 0;
   show(question, photosPage);
   thumbs[0].focus({ preventScroll: true });
 });
