@@ -119,18 +119,31 @@
     </div>
   </section>
 
-  <!-- 감사 멘트 뒤 "사진 보기": 졸업반 단체 사진을 넘겨 봄 -->
+  <!-- 감사 멘트 뒤 "사진 보기": 사진 갤러리 → 사진을 누르면 크게 보기 -->
   <section id="photos" class="page" aria-hidden="true">
-    <div class="gallery">
-      <div class="photo-frame frame">
-        <img id="photo" src="assets/photos/class-1.jpg" alt="Class of 2027 단체 사진 1">
-      </div>
+    <h2 class="gallery-title">Class of 2027</h2>
+    <div class="gallery-grid">
+      <button class="thumb thumb-a" type="button" data-i="0" aria-label="사진 1 크게 보기">
+        <img src="assets/photos/class-1.jpg" alt="Class of 2027 단체 사진 1">
+      </button>
+      <button class="thumb thumb-b" type="button" data-i="1" aria-label="사진 2 크게 보기">
+        <img src="assets/photos/class-2.jpg" alt="Class of 2027 단체 사진 2">
+      </button>
+      <button class="thumb thumb-c" type="button" data-i="2" aria-label="사진 3 크게 보기">
+        <img src="assets/photos/class-3.jpg" alt="Class of 2027 단체 사진 3">
+      </button>
+    </div>
+    <button id="photo-back" class="win-btn" type="button">Back</button>
+
+    <!-- 크게 보기 -->
+    <div class="lightbox" role="dialog" aria-modal="true" aria-label="사진 크게 보기" hidden>
+      <img id="photo" src="" alt="">
       <div class="gallery-nav">
         <button id="photo-prev" class="win-btn" type="button" aria-label="이전 사진">‹</button>
         <span id="photo-count" aria-live="polite">1 / 3</span>
         <button id="photo-next" class="win-btn" type="button" aria-label="다음 사진">›</button>
       </div>
-      <button id="photo-back" class="win-btn" type="button">Back</button>
+      <button id="lightbox-close" class="lightbox-close" type="button" aria-label="닫기">✕</button>
     </div>
   </section>
 

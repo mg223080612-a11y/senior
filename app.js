@@ -160,47 +160,72 @@ backBtn.addEventListener("click", () => {
   noBtn.focus({ preventScroll: true });
 });
 
-// ---------- 사진: 감사 멘트의 "사진 보기" → 단체 사진을 ‹ › 로 넘겨 봄 ----------
+// ---------- 사진: 감사 멘트의 "사진 보기" → 갤러리, 사진을 누르면 크게 보기 ----------
 const photosPage = document.getElementById("photos");
+const lightbox = photosPage.querySelector(".lightbox");
 const photo = document.getElementById("photo");
 const photoCount = document.getElementById("photo-count");
-const PHOTOS = ["assets/photos/class-1.jpg", "assets/photos/class-2.jpg", "assets/photos/class-3.jpg"];
+const thumbs = [...photosPage.querySelectorAll(".thumb")];
+const PHOTOS = thumbs.map((t) => t.querySelector("img").getAttribute("src"));
 let photoIndex = 0;
+let lastThumb = null;
 
-async function showPhoto(i) {
+function setPhoto(i) {
   photoIndex = (i + PHOTOS.length) % PHOTOS.length;
-  photo.classList.add("swapping");
-  await wait(250);
   photo.src = PHOTOS[photoIndex];
   photo.alt = `Class of 2027 단체 사진 ${photoIndex + 1}`;
   photoCount.textContent = `${photoIndex + 1} / ${PHOTOS.length}`;
+}
+
+async function stepPhoto(delta) {
+  photo.classList.add("swapping");
+  await wait(250);
+  setPhoto(photoIndex + delta);
   await photo.decode().catch(() => {});
   photo.classList.remove("swapping");
 }
 
-document.getElementById("see-photos").addEventListener("click", () => {
-  PHOTOS.forEach((src) => { new Image().src = src; }); // 넘길 때 바로 뜨도록 미리 받아 둠
-  show(question, photosPage);
+function openLightbox(i) {
+  setPhoto(i);
+  lightbox.hidden = false;
   document.getElementById("photo-next").focus({ preventScroll: true });
+}
+
+function closeLightbox() {
+  lightbox.hidden = true;
+  lastThumb?.focus({ preventScroll: true });
+}
+
+document.getElementById("see-photos").addEventListener("click", () => {
+  show(question, photosPage);
+  thumbs[0].focus({ preventScroll: true });
 });
-document.getElementById("photo-prev").addEventListener("click", () => showPhoto(photoIndex - 1));
-document.getElementById("photo-next").addEventListener("click", () => showPhoto(photoIndex + 1));
+thumbs.forEach((t) => t.addEventListener("click", () => {
+  lastThumb = t;
+  openLightbox(Number(t.dataset.i));
+}));
+document.getElementById("photo-prev").addEventListener("click", () => stepPhoto(-1));
+document.getElementById("photo-next").addEventListener("click", () => stepPhoto(1));
+document.getElementById("lightbox-close").addEventListener("click", closeLightbox);
+// 사진 바깥(어두운 배경)을 누르면 닫힘
+lightbox.addEventListener("click", (e) => { if (e.target === lightbox) closeLightbox(); });
 document.getElementById("photo-back").addEventListener("click", () => {
   show(photosPage, question);
   document.getElementById("see-photos").focus({ preventScroll: true });
 });
 
-// 키보드 ← →, 휴대폰은 좌우로 밀어서 넘김
+// 크게 보기에서: 키보드 ← → / Esc, 휴대폰은 좌우로 밀어서 넘김
 document.addEventListener("keydown", (e) => {
-  if (!photosPage.classList.contains("active")) return;
-  if (e.key === "ArrowLeft") showPhoto(photoIndex - 1);
-  if (e.key === "ArrowRight") showPhoto(photoIndex + 1);
+  if (lightbox.hidden) return;
+  if (e.key === "ArrowLeft") stepPhoto(-1);
+  if (e.key === "ArrowRight") stepPhoto(1);
+  if (e.key === "Escape") closeLightbox();
 });
 let touchX = null;
-photosPage.addEventListener("touchstart", (e) => { touchX = e.touches[0].clientX; }, { passive: true });
-photosPage.addEventListener("touchend", (e) => {
+lightbox.addEventListener("touchstart", (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+lightbox.addEventListener("touchend", (e) => {
   if (touchX === null) return;
   const dx = e.changedTouches[0].clientX - touchX;
   touchX = null;
-  if (Math.abs(dx) > 40) showPhoto(photoIndex + (dx < 0 ? 1 : -1));
+  if (Math.abs(dx) > 40) stepPhoto(dx < 0 ? 1 : -1);
 });
