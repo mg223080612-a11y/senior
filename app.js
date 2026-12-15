@@ -74,6 +74,7 @@ function fillInviteEnglish(name) {
   $(".thanks-text strong").textContent = name;
   $(".thanks-note").textContent =
     "(If you don't come in through Peter Hall or arrive later in the day, we will visit you in the afternoon.)";
+  $("#see-photos").textContent = "See our photos";
 }
 
 // ㅅㄴㅇ 글자가 돌면서 올라간 뒤 편지 화면으로 전환
@@ -157,4 +158,49 @@ backBtn.addEventListener("click", () => {
   question.classList.replace("refused", "returned");
   refuse.inert = true;
   noBtn.focus({ preventScroll: true });
+});
+
+// ---------- 사진: 감사 멘트의 "사진 보기" → 단체 사진을 ‹ › 로 넘겨 봄 ----------
+const photosPage = document.getElementById("photos");
+const photo = document.getElementById("photo");
+const photoCount = document.getElementById("photo-count");
+const PHOTOS = ["assets/photos/class-1.jpg", "assets/photos/class-2.jpg", "assets/photos/class-3.jpg"];
+let photoIndex = 0;
+
+async function showPhoto(i) {
+  photoIndex = (i + PHOTOS.length) % PHOTOS.length;
+  photo.classList.add("swapping");
+  await wait(250);
+  photo.src = PHOTOS[photoIndex];
+  photo.alt = `Class of 2027 단체 사진 ${photoIndex + 1}`;
+  photoCount.textContent = `${photoIndex + 1} / ${PHOTOS.length}`;
+  await photo.decode().catch(() => {});
+  photo.classList.remove("swapping");
+}
+
+document.getElementById("see-photos").addEventListener("click", () => {
+  PHOTOS.forEach((src) => { new Image().src = src; }); // 넘길 때 바로 뜨도록 미리 받아 둠
+  show(question, photosPage);
+  document.getElementById("photo-next").focus({ preventScroll: true });
+});
+document.getElementById("photo-prev").addEventListener("click", () => showPhoto(photoIndex - 1));
+document.getElementById("photo-next").addEventListener("click", () => showPhoto(photoIndex + 1));
+document.getElementById("photo-back").addEventListener("click", () => {
+  show(photosPage, question);
+  document.getElementById("see-photos").focus({ preventScroll: true });
+});
+
+// 키보드 ← →, 휴대폰은 좌우로 밀어서 넘김
+document.addEventListener("keydown", (e) => {
+  if (!photosPage.classList.contains("active")) return;
+  if (e.key === "ArrowLeft") showPhoto(photoIndex - 1);
+  if (e.key === "ArrowRight") showPhoto(photoIndex + 1);
+});
+let touchX = null;
+photosPage.addEventListener("touchstart", (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+photosPage.addEventListener("touchend", (e) => {
+  if (touchX === null) return;
+  const dx = e.changedTouches[0].clientX - touchX;
+  touchX = null;
+  if (Math.abs(dx) > 40) showPhoto(photoIndex + (dx < 0 ? 1 : -1));
 });

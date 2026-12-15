@@ -97,6 +97,7 @@
           (신암관으로 출근하지 않으시거나, 늦게 출근하시는 교직원분들께는
           저희가 오후 중에 찾아가겠습니다)
         </p>
+        <button id="see-photos" class="win-btn" type="button">사진 보기</button>
         <img class="ornament" src="assets/ornament.svg" alt="">
       </div>
       <!-- No 를 누르면 나오는 문구 -->
@@ -115,6 +116,21 @@
         <button id="yes" class="win-btn" type="button">Yes</button>
         <button id="no" class="win-btn" type="button">No</button>
       </div>
+    </div>
+  </section>
+
+  <!-- 감사 멘트 뒤 "사진 보기": 졸업반 단체 사진을 넘겨 봄 -->
+  <section id="photos" class="page" aria-hidden="true">
+    <div class="gallery">
+      <div class="photo-frame frame">
+        <img id="photo" src="assets/photos/class-1.jpg" alt="Class of 2027 단체 사진 1">
+      </div>
+      <div class="gallery-nav">
+        <button id="photo-prev" class="win-btn" type="button" aria-label="이전 사진">‹</button>
+        <span id="photo-count" aria-live="polite">1 / 3</span>
+        <button id="photo-next" class="win-btn" type="button" aria-label="다음 사진">›</button>
+      </div>
+      <button id="photo-back" class="win-btn" type="button">Back</button>
     </div>
   </section>
 
