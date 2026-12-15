@@ -70,7 +70,7 @@ function fillInviteEnglish(name) {
   $(".thanks-text").innerHTML =
     "Dear <strong></strong>,<br>Thank you for all the precious lessons you have given us.<br>" +
     "On Wednesday morning, as you arrive at work, please pick up a gift " +
-    "from the seniors in the 1st&#8209;floor lobby of Peter Hall (신암관)!";
+    "from the seniors in the 1st&#8209;floor lobby of Peter Hall!";
   $(".thanks-text strong").textContent = name;
   $(".thanks-note").textContent =
     "(If you don't come in through Peter Hall or arrive later in the day, we will visit you in the afternoon.)";
