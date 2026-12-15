@@ -42,13 +42,9 @@ function show(from, to) {
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
-// 학생이면 Yes 에 사은회 초대장, 교직원이면 감사·선물 안내
-let isStudent = false;
-
 // 편지 내용 채우기: 로그인한 사람 이름(선생님/학생) + 사은회 정보
 async function fillInvite() {
-  const { name, title, lang, enName, student } = await invitee(auth.currentUser);
-  isStudent = student;
+  const { name, title, lang, enName } = await invitee(auth.currentUser);
   if (lang === "en") return fillInviteEnglish(enName);
   document.getElementById("invite-name").textContent = name;
   document.getElementById("invite-title").textContent = title;
@@ -129,11 +125,9 @@ envelope.addEventListener("click", async () => {
   requestAnimationFrame(() => flyer.remove());
 });
 
-// Yes: 학생은 "___ 학생, … 초대되셨습니다" 초대 문구,
-//      교직원은 질문이 사라진 뒤 그 자리에 "그동안 … 감사했습니다" 감사·선물 안내
+// Yes: 질문이 사라진 뒤 그 자리에 "___ 선생님/학생, 그동안 … 감사했습니다" 감사·선물 안내
 document.getElementById("yes").addEventListener("click", async () => {
   question.classList.remove("returned");
-  if (isStudent) return question.classList.add("invited");
   question.classList.add("thanked");
   await wait(400);
   question.classList.add("thanks-in");
