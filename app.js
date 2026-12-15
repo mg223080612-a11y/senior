@@ -42,12 +42,18 @@ function show(from, to) {
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
+// 학생이면 Yes 에 사은회 초대장, 교직원이면 감사·선물 안내
+let isStudent = false;
+
 // 편지 내용 채우기: 로그인한 사람 이름(선생님/학생) + 사은회 정보
 async function fillInvite() {
-  const { name, title, lang, enName } = await invitee(auth.currentUser);
+  const { name, title, lang, enName, student } = await invitee(auth.currentUser);
+  isStudent = student;
   if (lang === "en") return fillInviteEnglish(enName);
   document.getElementById("invite-name").textContent = name;
   document.getElementById("invite-title").textContent = title;
+  document.getElementById("thanks-name").textContent = name;
+  document.getElementById("thanks-title").textContent = title;
   document.getElementById("invite-when").textContent = `${EVENT.date} ${EVENT.time}`;
   document.getElementById("invite-place").textContent = EVENT.place;
 }
@@ -65,6 +71,13 @@ function fillInviteEnglish(name) {
   $(".invite-tap").textContent = "Click the letter";
   $(".invite-closing").innerHTML = "We would be grateful if you could join us.<br>See you there!";
   $(".refuse-text").innerHTML = "Are you sure?<br>Please think it over once more.";
+  $(".thanks-text").innerHTML =
+    "Dear <strong></strong>,<br>Thank you for all the precious lessons you have given us.<br>" +
+    "On Wednesday morning, as you arrive at work, please pick up a gift " +
+    "from the seniors in the 1st&#8209;floor lobby of Sinam Hall (신암관)!";
+  $(".thanks-text strong").textContent = name;
+  $(".thanks-note").textContent =
+    "(If you don't come in through Sinam Hall or arrive later in the day, we will visit you in the afternoon.)";
 }
 
 // ㅅㄴㅇ 글자가 돌면서 올라간 뒤 편지 화면으로 전환
@@ -116,10 +129,14 @@ envelope.addEventListener("click", async () => {
   requestAnimationFrame(() => flyer.remove());
 });
 
-// Yes: 질문 대신 "___ 선생님/학생, … 초대되셨습니다" 초대 문구가 나타남
-document.getElementById("yes").addEventListener("click", () => {
+// Yes: 학생은 "___ 학생, … 초대되셨습니다" 초대 문구,
+//      교직원은 질문이 사라진 뒤 그 자리에 "그동안 … 감사했습니다" 감사·선물 안내
+document.getElementById("yes").addEventListener("click", async () => {
   question.classList.remove("returned");
-  question.classList.add("invited");
+  if (isStudent) return question.classList.add("invited");
+  question.classList.add("thanked");
+  await wait(400);
+  question.classList.add("thanks-in");
 });
 
 // 초대 문구가 나온 뒤 편지지를 한 번 클릭하면 "참석해 주시면 감사하겠습니다…" 가 나타남

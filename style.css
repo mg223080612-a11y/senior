@@ -297,8 +297,38 @@ html, body {
 #question.closing .invite-closing { animation: fade-in .8s ease .6s forwards; }
 /* 폰에서는 문구가 카드에 다 들어가도록 장식을 뺌 */
 @media (max-width: 520px) {
-  .invite .ornament { display: none; }
+  .invite .ornament, .thanks .ornament { display: none; }
 }
+
+/* 교직원 감사·선물 안내: 문장이 길어서 질문 자리를 대신 차지하고(카드가 내용만큼 늘어남) 나타남
+   .thanked: 질문·버튼이 사라짐 → .thanks-in: 질문 자리를 비우고 안내가 나타남 (app.js) */
+.thanks {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(8px, 2vw, 16px);
+  max-width: 36em;
+  text-align: center;
+  word-break: keep-all;
+}
+.thanks .ornament { width: min(240px, 42%); }
+.thanks-text, .thanks-note { margin: 0; }
+.thanks-text {
+  font-size: clamp(14px, 2.6vw, 20px);
+  line-height: 1.75;
+  text-shadow: 0 0 10px rgba(255, 204, 0, .35);
+}
+.thanks-text strong { font-size: 1.2em; }
+.thanks-note {
+  font-size: clamp(12px, 2vw, 15px);
+  line-height: 1.6;
+  opacity: .8;
+}
+#question.thanked .q-head,
+#question.thanked .choices { animation: fade-out .4s ease forwards; pointer-events: none; }
+#question.thanks-in .q-head,
+#question.thanks-in .choices { display: none; }
+#question.thanks-in .thanks { display: flex; animation: fade-in .9s ease both; }
 /* 문장과 위아래 장식이 한 덩어리로 슈욱 나왔다가, 잠시 뒤 함께 위로 올라감 */
 #question.active .q-head { animation: whoosh-then-rise 2.6s forwards; }
 #question.active .choices { animation: fade-in .7s ease 2.8s forwards; }
